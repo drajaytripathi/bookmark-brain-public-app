@@ -20,6 +20,14 @@ Write an instruction in any bookmark's note, and the AI follows it for that link
 
 The AI can change that link's category, tags, summary or title, or hide it. Once done, the instruction disappears and your own words stay.
 
+### Examples
+
+| Note on a bookmark | What the AI receives |
+|---|---|
+| `useful for thesis "@AI add tag thesis"` | Only `add tag thesis` |
+| `@AI put this under Recipes` | The whole note |
+| `ask Ravi about @AI tools` | Nothing, because it is neither quoted nor at the start |
+
 ## Your privacy
 - For AI sorting, the app sends each link's title, folder and address (without the part after `?` or `#`) to Google Gemini. From your notes, only the `@AI` instructions are sent.
 - On Gemini's free tier, Google may use what is sent to improve its products.
