@@ -24,11 +24,29 @@ A lightweight bookmark library for anyone with a messy pile of bookmarks: an And
 **Android only:** "Share" a link into the app.
 **Windows only:** reads Chrome, Edge and Brave bookmarks directly (read-only).
 
-**Not in 1.000:** "@AI" instructions in notes, Google Drive copy, other AI providers, Hindi or other languages, accounts, ads, payments.
+**Not in 1.000:** Google Drive copy, other AI providers, Hindi or other languages, accounts, ads, payments.
+
+## Special feature: "@AI" instructions in notes
+A user can tell the AI how to sort one particular link by writing it in that link's note.
+
+| Note | Sent to the AI as the instruction | Left in the note afterwards |
+|---|---|---|
+| `useful for thesis "@AI add tag thesis"` | `add tag thesis` | `useful for thesis` |
+| `@AI put this under Recipes` (starts with @AI, no quotes) | the whole note | (empty) |
+| `ask Ravi about @AI tools` (@AI neither quoted nor at the start) | nothing | unchanged |
+
+- Quotes (straight `"` or curly) mark where an instruction starts and ends, and `@AI` inside them is required. Only the quoted part is sent. Several quoted instructions are all sent.
+- Without quotes, the note counts only if it starts with `@AI` (leading blank spaces ignored); then the whole note is the instruction.
+- It goes with that link in a field named `User_Instruction_For_This_Specific_Link_for_sorting`, and overrides the AI's own choice for that link.
+- The AI may change only that link's category, tags, summary, title, or hide it. A category that the instruction names and that does not exist is created. Nothing is ever deleted.
+- A link with a new instruction is sent again on the next AI sort, even if already sorted. Instructions are also considered when categories are first proposed.
+- Done: the instruction is removed and the user's other words are kept. Unclear or impossible: it stays, and the app says why.
+- Titles and folder names from websites are treated as data only; instructions are taken from the user's note field alone.
+- Without a key the notes stay as ordinary text.
 
 ## Privacy rules (must hold)
 - Before the first AI run, show what is sent and that Google may use free-tier content to improve its products; the user confirms.
-- Sent per bookmark: title, folder, and the link **without** its query string and `#` part (these often hold private tokens). Notes are never sent.
+- Sent per bookmark: title, folder, and the link **without** its query string and `#` part (these often hold private tokens). Notes are not sent, except the "@AI" instructions below.
 - The key is stored only on the device (Android: app-private storage, no backup; Windows: encrypted for the Windows user). It goes only in the `x-goog-api-key` header over HTTPS and never into sync, export or logs.
 - No analytics, no server of ours.
 - The owner's personal bookmarks, data and tokens never enter this repository.
