@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+build/
+dist/
+local.properties
+*.keystore
+*.jks
+keystore.properties
+data/
+imports/
+output/
+work/
+__pycache__/
+graphify-out/
