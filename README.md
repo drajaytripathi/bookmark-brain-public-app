@@ -2,7 +2,7 @@
 
 One tidy, searchable library for your messy pile of bookmarks, on Android and Windows.
 
-**Status: in design. Nothing to download yet.** The features below are planned for version 1.000.
+**Status: early Android test version. No public download yet.** The Windows program and phone–PC sync are still to be built.
 
 ## Features
 - Search, filter, notes, add and edit bookmarks.
