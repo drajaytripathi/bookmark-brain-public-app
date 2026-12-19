@@ -12,3 +12,7 @@ output/
 work/
 __pycache__/
 graphify-out/
+
+# Local only, never upload
+HANDOFF.md
+google-services.json
